@@ -156,7 +156,6 @@ function arrive(r) {
   $('roomName').textContent = r.name;
   document.title = r.name + ' – Ewas Residence Virtual Tour';
   history.replaceState(null, '', '#' + r.slug);
-  $('bVr').href = 'classic.htm?media-index=' + (window.ROOMS.indexOf(r) + 1);
   for (const b of $('rooms').children) {
     const on = b.dataset.room === r.slug; b.setAttribute('aria-current', on);
     if (on) $('rooms').scrollTo({ left: b.offsetLeft - (W - b.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' });
@@ -298,11 +297,10 @@ $('bShare').onclick = async () => {
   try { if (touch && navigator.share) await navigator.share(d); else { await navigator.clipboard.writeText(d.url); toast('Link to this room copied'); } }
   catch (e) { if (e.name !== 'AbortError') toast('Copy the link from the address bar'); }
 };
-$('bInfo').onclick = () => $('about').showModal();
+$('bInfo').onclick = $('bMark').onclick = () => $('about').showModal();
 $('about').addEventListener('click', e => { if (e.target === $('about')) $('about').close(); });
 if (document.fullscreenEnabled) $('bFull').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
 else $('bFull').hidden = true;
-$('bVr').hidden = !touch;
 
 /* ---------- start ---------- */
 (async () => {
