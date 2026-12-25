@@ -30,6 +30,11 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke
 #tools>*:hover{background:rgba(246,241,234,.14)}
 #tools [aria-pressed=true]{color:var(--brass)}
 #tools [aria-pressed=false]{color:rgba(246,241,234,.72)}
+#tools span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#bMenu{display:none}
+
+/* layers: header menu above the room strip, welcome screen above both */
+#top{z-index:2}#mark{position:relative;z-index:2}#intro,#toast{z-index:5}
 
 /* rooms */
 #rooms{position:fixed;inset:auto 0 0;display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:48px calc(24px + env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left));background:linear-gradient(transparent,rgba(20,17,14,.7));pointer-events:none;transition:opacity .6s,transform .6s var(--ease)}
@@ -41,14 +46,13 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke
 #rooms [aria-current=true]{color:var(--brass)}
 #rooms [aria-current=true] img{opacity:1;box-shadow:0 0 0 2px var(--brass)}
 
-/* studio watermark */
-#mark{position:fixed;right:calc(24px + env(safe-area-inset-right));bottom:calc(166px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-end;text-align:right;transition:opacity .6s;pointer-events:none}
-#mark>*{pointer-events:auto}
-#mark button{padding:0;opacity:.82;transition:opacity .25s}
-#mark button:hover,#mark button:focus-visible{opacity:1}
-#mark img{display:block;width:132px;height:auto;filter:invert(1) drop-shadow(0 0 5px rgba(20,17,14,.75))}
-#mark p{font-size:12px;line-height:1.6;text-shadow:0 0 3px rgba(20,17,14,.95),0 0 9px rgba(20,17,14,.8)}
-#mark p a{display:block}
+/* studio watermark: logo beside the title, contacts under the toolbar */
+#mark{transition:opacity .6s}
+#mark button{position:fixed;left:calc(24px + env(safe-area-inset-left));top:calc(18px + env(safe-area-inset-top));padding:0;transition:opacity .25s}
+#mark button:hover{opacity:.8}
+#mark img{display:block;width:100px;height:auto;filter:invert(1) drop-shadow(0 0 4px rgba(20,17,14,.6))}
+#mark p{position:fixed;right:calc(40px + env(safe-area-inset-right));top:calc(82px + env(safe-area-inset-top));display:flex;gap:18px;font-size:13px;text-shadow:0 0 3px rgba(20,17,14,.9),0 0 9px rgba(20,17,14,.7)}
+#where{margin-left:116px;padding-left:16px;border-left:1px solid rgba(246,241,234,.35)}
 .intro #mark{opacity:0;visibility:hidden}
 a[href^=tel]:hover,a[href^=mailto]:hover{text-decoration:underline;text-underline-offset:3px}
 
@@ -81,11 +85,20 @@ dialog p{margin-top:18px;color:rgba(246,241,234,.8);font-size:14px}
 #toast.on{opacity:1;translate:-50% 0}
 
 @media (max-width:760px){
-  #top{flex-direction:column;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 14px 40px}
+  #top{padding:calc(14px + env(safe-area-inset-top)) 14px 40px}
   #rooms{padding:36px 14px calc(14px + env(safe-area-inset-bottom));gap:8px}
   #rooms button{flex-basis:104px;font-size:12px}#rooms img{width:104px;height:62px}
-  #mark{top:calc(8px + env(safe-area-inset-top));right:14px;bottom:auto}#mark img{width:92px}#mark p{display:none}
+  #bMenu{position:fixed;z-index:3;right:14px;top:calc(14px + env(safe-area-inset-top));width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--glass);border:1px solid var(--line);pointer-events:auto}
+  #bMenu .shut,#bMenu[aria-expanded=true] .open{display:none}#bMenu[aria-expanded=true] .shut{display:inline}
+  #tools{position:fixed;z-index:3;right:14px;top:calc(66px + env(safe-area-inset-top));flex-direction:column;padding:6px;border-radius:14px;background:rgba(27,24,21,.92);transform-origin:top right;transition:opacity .2s,transform .2s var(--ease),visibility .2s}
+  #bMenu[aria-expanded=false]+#tools{opacity:0;visibility:hidden;transform:scale(.94)}
+  #tools>*{width:auto;height:46px;display:flex;align-items:center;gap:14px;padding:0 18px 0 12px;border-radius:9px;text-align:left}
+  #tools span{position:static;width:auto;height:auto;clip-path:none}
+  #mark button{left:auto;right:68px;top:calc(8px + env(safe-area-inset-top))}#mark img{width:clamp(64px,22vw,88px)}#mark p{display:none}
+  #where{margin-left:0;padding-left:0;border:0}
   .door>span{padding-right:13px;font-size:13px}
 }
-@media (max-height:480px){#mark{top:auto;bottom:96px}#mark img{width:84px}#mark p{display:none}#intro .contact{margin-top:10px}#rooms img{height:44px}#rooms{padding-top:20px;padding-bottom:8px}#top{flex-direction:row}.logo{width:120px;margin-bottom:10px}#intro p{margin:6px 0 14px}}
+@media (max-height:480px){#mark p{display:none}#intro .contact{margin-top:10px}#rooms img{height:44px}#rooms{padding-top:20px;padding-bottom:8px}.logo{width:120px;margin-bottom:10px}#intro p{margin:6px 0 14px}}
+@media (max-width:360px){#where h1{font-size:18px}#where span{font-size:12px}}
+@media (max-width:760px) and (max-height:480px){#tools{display:grid;grid-template-columns:auto auto}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}

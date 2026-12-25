@@ -301,6 +301,11 @@ $('bInfo').onclick = $('bMark').onclick = () => $('about').showModal();
 $('about').addEventListener('click', e => { if (e.target === $('about')) $('about').close(); });
 if (document.fullscreenEnabled) $('bFull').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
 else $('bFull').hidden = true;
+const menu = on => $('bMenu').setAttribute('aria-expanded', on);   // phones only
+$('bMenu').onclick = () => menu($('bMenu').getAttribute('aria-expanded') !== 'true');
+addEventListener('pointerdown', e => { if (!e.target.closest('#tools,#bMenu')) menu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
+for (const id of ['bShare', 'bInfo', 'bFull']) $(id).addEventListener('click', () => menu(false));
 
 /* ---------- start ---------- */
 (async () => {
