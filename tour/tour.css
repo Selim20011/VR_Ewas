@@ -1,0 +1,77 @@
+@font-face{font-family:Montserrat;src:url(../fonts/Montserrat-Light.woff) format("woff");font-weight:300;font-display:swap}
+@font-face{font-family:Montserrat;src:url(../fonts/Montserrat-Regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:Montserrat;src:url(../fonts/Montserrat-Bold.woff) format("woff");font-weight:700;font-display:swap}
+:root{--ink:#1b1815;--paper:#f6f1ea;--brass:#e3c9a0;--glass:rgba(27,24,21,.62);--line:rgba(246,241,234,.16);--ease:cubic-bezier(.22,.7,.2,1)}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--paper);font:400 15px/1.5 Montserrat,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button,a{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-decoration:none}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+#stage{position:fixed;inset:0;overflow:hidden;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;outline:0}
+#stage:focus-visible{box-shadow:inset 0 0 0 2px var(--brass)}
+#stage.drag{cursor:grabbing}
+#view{width:100%;height:100%;display:block}
+
+/* doorways */
+#doors{transition:opacity .35s}
+.moving #doors,.intro #doors{opacity:0;pointer-events:none}
+.door{position:absolute;left:0;top:0;padding:0;will-change:transform;touch-action:none}
+.door>span{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 6px;margin:-22px 0 0 -22px;border-radius:22px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);white-space:nowrap;transition:background .25s,color .25s}
+.door i{width:32px;height:32px;border-radius:50%;background:var(--brass);color:var(--ink);display:grid;place-items:center}
+.door:hover>span,.door:focus-visible>span{background:var(--paper);color:var(--ink)}
+
+/* top */
+#top{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:calc(20px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-right)) 56px calc(24px + env(safe-area-inset-left));background:linear-gradient(rgba(20,17,14,.6),transparent);pointer-events:none;transition:opacity .6s}
+#where span{font-size:13px;color:var(--brass)}
+#where h1{font-weight:300;font-size:clamp(22px,3vw,34px);line-height:1.15}
+#tools{display:flex;padding:4px;border-radius:26px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);pointer-events:auto}
+#tools>*{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;transition:background .2s,color .2s}
+#tools>*:hover{background:rgba(246,241,234,.14)}
+#tools [aria-pressed=true]{color:var(--brass)}
+#tools [aria-pressed=false]{color:rgba(246,241,234,.72)}
+
+/* rooms */
+#rooms{position:fixed;inset:auto 0 0;display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:48px calc(24px + env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left));background:linear-gradient(transparent,rgba(20,17,14,.7));pointer-events:none;transition:opacity .6s,transform .6s var(--ease)}
+#rooms::-webkit-scrollbar{display:none}
+#rooms button{flex:0 0 132px;padding:0;text-align:left;font-size:13px;line-height:1.3;pointer-events:auto;color:rgba(246,241,234,.85)}
+#rooms button:first-child{margin-left:auto}#rooms button:last-child{margin-right:auto}
+#rooms img{display:block;width:132px;height:78px;object-fit:cover;border-radius:6px;margin-bottom:6px;opacity:.8;box-shadow:0 0 0 1px var(--line);transition:opacity .25s,box-shadow .25s}
+#rooms button:hover img{opacity:1}
+#rooms [aria-current=true]{color:var(--brass)}
+#rooms [aria-current=true] img{opacity:1;box-shadow:0 0 0 2px var(--brass)}
+
+/* intro */
+#intro{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:rgba(20,17,14,.62);transition:opacity .9s,visibility .9s}
+body:not(.intro) #intro{opacity:0;visibility:hidden;pointer-events:none}
+.intro #top,.intro #rooms{opacity:0;visibility:hidden}
+.logo{width:min(230px,56vw);filter:invert(1);margin-bottom:28px}
+#intro h2{font-weight:300;font-size:clamp(34px,6.4vw,68px);line-height:1.08}
+#intro p{margin:12px 0 32px;color:rgba(246,241,234,.85)}
+#start{min-width:180px;height:52px;padding:0 30px;border-radius:26px;background:var(--brass);color:var(--ink);font-weight:700;transition:background .25s,opacity .25s}
+#start:disabled{opacity:.6;cursor:default}
+#start:not(:disabled):hover{background:var(--paper)}
+#bar{width:180px;height:2px;margin-top:22px;background:var(--line);overflow:hidden;transition:opacity .4s}
+#bar i{display:block;height:100%;background:var(--brass);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+
+/* about */
+dialog{margin:auto;width:min(440px,calc(100vw - 32px));padding:32px;border:1px solid var(--line);border-radius:12px;background:var(--ink);color:var(--paper)}
+dialog::backdrop{background:rgba(10,8,6,.6)}
+dialog h2{font-weight:300;font-size:28px;margin-bottom:18px}
+dialog form{position:absolute;right:12px;top:12px}
+dialog form button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+dialog form button:hover{background:rgba(246,241,234,.12)}
+dialog dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line)}
+dialog dt{color:rgba(246,241,234,.7)}dialog dd{text-align:right}
+dialog p{margin-top:18px;color:rgba(246,241,234,.8);font-size:14px}
+#toast{position:fixed;left:50%;bottom:170px;translate:-50% 12px;padding:10px 18px;border-radius:20px;background:var(--paper);color:var(--ink);opacity:0;pointer-events:none;transition:opacity .3s,translate .3s;max-width:calc(100vw - 32px);text-align:center}
+#toast.on{opacity:1;translate:-50% 0}
+
+@media (max-width:760px){
+  #top{flex-direction:column;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 14px 40px}
+  #rooms{padding:36px 14px calc(14px + env(safe-area-inset-bottom));gap:8px}
+  #rooms button{flex-basis:104px;font-size:12px}#rooms img{width:104px;height:62px}
+  .door>span{padding-right:13px;font-size:13px}
+}
+@media (max-height:480px){#rooms img{height:44px}#rooms{padding-top:20px;padding-bottom:8px}#top{flex-direction:row}.logo{width:120px;margin-bottom:10px}#intro p{margin:6px 0 14px}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
